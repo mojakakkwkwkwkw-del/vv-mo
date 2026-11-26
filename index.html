@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VV-MO | Demo</title>
+<style>
+:root{color-scheme:dark;--bg:#0a1021;--panel:#151e35;--purple:#8c6aff;--text:#f5f6ff;--muted:#aeb8d2}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial;background:radial-gradient(ellipse at top,#1c2850,var(--bg) 60%);color:var(--text);min-height:100vh;display:grid;place-items:center;padding:22px}
+main{width:min(560px,100%);background:rgba(21,30,53,.94);border:1px solid #303d61;border-radius:22px;padding:28px;box-shadow:0 20px 70px #0006}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}.logo{font-size:27px;font-weight:850;letter-spacing:2px;color:#c3b4ff}.tag{font-size:12px;color:var(--muted)}h1{font-size:25px;margin:6px 0}p{color:var(--muted);line-height:1.5}label{display:block;margin:14px 0 6px;font-size:14px}input,select{width:100%;padding:12px;border-radius:11px;border:1px solid #354362;background:#0d1528;color:var(--text);font:inherit}button{margin-top:18px;width:100%;border:0;border-radius:12px;padding:13px;background:linear-gradient(110deg,#7253df,#a28bff);color:white;font-weight:750;font-size:16px;cursor:pointer}.consent{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:13px;color:var(--muted)}.consent input{width:auto;margin-top:3px}#status{margin-top:14px;font-size:14px}.foot{border-top:1px solid #2a3655;margin-top:20px;padding-top:14px;font-size:12px;color:var(--muted)}.rtl{direction:rtl;text-align:right}
+</style></head>
+<body><main id="app">
+<header><div class="logo">VV-MO</div><button style="width:auto;margin:0;padding:8px 12px" id="lang">العربية</button></header>
+<h1 id="heading">Create demo account</h1><p id="intro">Try the VV-MO registration demo. This is not a real card or financial service.</p>
+<form id="form">
+<label id="lName" for="name">Full name</label><input id="name" name="name" autocomplete="name" required maxlength="120">
+<label id="lEmail" for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="120">
+<label id="lCountry" for="country">Country</label><select id="country" required><option value="">Choose country</option><option>Algeria</option><option>France</option><option>United States</option><option>Saudi Arabia</option><option>United Arab Emirates</option><option>Morocco</option><option>Tunisia</option><option>Egypt</option><option>United Kingdom</option><option>Other</option></select>
+<label id="lCurrency" for="currency">Currency</label><select id="currency" required><option value="">Choose currency</option><option>DZD</option><option>EUR</option><option>USD</option><option>SAR</option><option>AED</option><option>MAD</option><option>TND</option><option>EGP</option><option>GBP</option></select>
+<div class="consent"><input id="consent" type="checkbox" required><label id="lConsent" for="consent" style="margin:0">I agree that the information above will be sent to the site administrator for this demo. No password, verification code, face image, or IP address is collected by this demo.</label></div>
+<button id="submit" type="submit">Submit demo registration</button></form><div id="status" role="status"></div>
+<div class="foot" id="foot">Demo only • No email verification • No real Visa card issuance • Data is displayed in the local server terminal</div>
+</main>
+<script>
+let arabic=false;const $=id=>document.getElementById(id);
+$('lang').onclick=()=>{arabic=!arabic;document.documentElement.lang=arabic?'ar':'en';$('app').classList.toggle('rtl',arabic);$('lang').textContent=arabic?'English':'العربية';$('heading').textContent=arabic?'إنشاء حساب تجريبي':'Create demo account';$('intro').textContent=arabic?'جرّب تسجيل VV-MO التجريبي. هذه ليست بطاقة حقيقية أو خدمة مالية.':'Try the VV-MO registration demo. This is not a real card or financial service.';$('lName').textContent=arabic?'الاسم الكامل':'Full name';$('lEmail').textContent=arabic?'البريد الإلكتروني':'Email';$('lCountry').textContent=arabic?'البلد':'Country';$('lCurrency').textContent=arabic?'العملة':'Currency';$('lConsent').textContent=arabic?'أوافق على إرسال المعلومات أعلاه إلى مسؤول الموقع لأغراض هذه التجربة. لا يجمع هذا النموذج كلمة مرور أو رمز تحقق أو صورة وجه أو عنوان IP.':'I agree that the information above will be sent to the site administrator for this demo. No password, verification code, face image, or IP address is collected by this demo.';$('submit').textContent=arabic?'إرسال التسجيل التجريبي':'Submit demo registration';$('foot').textContent=arabic?'تجربة فقط • لا يوجد تأكيد بريد • لا إصدار بطاقة Visa حقيقية • البيانات تظهر في نافذة السيرفر المحلية':'Demo only • No email verification • No real Visa card issuance • Data is displayed in the local server terminal';};
+$('form').addEventListener('submit',async e=>{e.preventDefault();$('status').textContent=arabic?'جارٍ الإرسال...':'Sending...';const payload={name:$('name').value,email:$('email').value,country:$('country').value,currency:$('currency').value,consent:$('consent').checked};try{const r=await fetch('/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const data=await r.json();$('status').textContent=data.message;$('status').style.color=r.ok?'#9be7b0':'#ffb6b6';}catch{$('status').textContent=arabic?'تعذر الاتصال بالسيرفر.':'Could not connect to server.';$('status').style.color='#ffb6b6';}});
+</script></body></html>
